@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+name = "fourRestricted"
+version = "1.0.0"
+defaultTargets = ["FourRestricted", "FourRestrictedSolution"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "trianglefree"
+git = "https://github.com/tmoemke/trianglefree-lean.git"
+rev = "341f3b2552e00b1f947ebc34538823625f095c9d"
+
+[[lean_lib]]
+name = "FourRestricted"
+
+[[lean_lib]]
+name = "FourRestrictedSolution"
+
+[[lean_lib]]
+name = "FourRestrictedChallenge"
+leanOptions = { warningAsError = false }

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "FourRestrictedChallenge",
+  "solution_module": "FourRestrictedSolution",
+  "theorem_names": ["FourRestrictedPublication.polynomial_time"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

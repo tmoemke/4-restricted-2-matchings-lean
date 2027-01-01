@@ -1,0 +1,27 @@
+{
+  "title": "4-restricted 2-matchings and 2-factors in Lean",
+  "creators": [
+    {
+      "name": "Mömke, Tobias",
+      "orcid": "0000-0002-2509-6972",
+      "affiliation": "University of Augsburg"
+    }
+  ],
+  "description": "<p>This Lean 4 formalization verifies a deterministic polynomial-time algorithm for finite simple undirected graphs. Given vertex capacities in {0, 1, 2} and a prescribed family of triangles and squares, the algorithm finds a maximum-cardinality simple b-matching that contains no cycle in the family. It returns an admissible b-factor if one exists and reports infeasibility otherwise. Setting every capacity to two and forbidding all triangles and squares gives the 4-restricted 2-matching and 2-factor problems.</p>",
+  "license": "Apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "4-restricted 2-matching",
+    "4-restricted 2-factor",
+    "b-matching",
+    "b-factor",
+    "combinatorial optimization",
+    "polynomial time",
+    "Turing machines",
+    "Lean 4",
+    "formal verification"
+  ]
+}

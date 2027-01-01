@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+project:
+  name: "4-restricted 2-matchings and 2-factors in Lean"
+  description: >-
+    A single deterministic multitape Turing machine finds a maximum-cardinality
+    simple b-matching in any finite simple undirected graph with vertex
+    capacities in {0, 1, 2}, avoiding every member of a prescribed family
+    of triangles and squares. The machine returns an admissible b-factor
+    when one exists and reports infeasibility otherwise. Cycles may overlap
+    and squares may have chords. The machine can also generate all squares
+    or all triangles and squares from the graph. With all capacities two,
+    this solves the square-free and the 4-restricted 2-matching and 2-factor
+    problems. Lean verifies polynomial time and space in bit length on all
+    strings and in the vertex and edge counts for generated families and
+    duplicate-free explicit lists.
+  authors: ["Tobias Mömke"]
+  responsible_maintainers: ["Tobias Mömke"]
+  license: Apache-2.0
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["05C70", "05C85", "90C27"]
+sources:
+  - title: "A polynomial-time algorithm for 4-restricted 2-matchings and 2-factors"
+    authors: ["Tobias Mömke"]
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    location: "Theorem 1 and Sections 2–6"
+    note: >-
+      The author supplied the manuscript as the mathematical source.
+      The version used here includes prescribed factors and has no public
+      identifier at the time of preparation. Its LaTeX source has SHA-256
+      e4726d743d50d20e9c63691fcf54c1bef3ee88b8bb12201a25f7da416e8bca3b.
+      The manuscript is distributed separately.
+  - title: "Weighted triangle-free 2-matchings"
+    authors: ["Tobias Mömke"]
+    id: "https://arxiv.org/abs/2612.28292v2"
+    type: paper
+    relationship: background
+    location: "Theorem 10 and (7)"
+    note: "The imported rational certificate supplies the parity argument."
+  - title: "A proof of Cunningham's conjecture on restricted subgraphs and jump systems"
+    authors: ["Y. Kobayashi", "J. Szabó", "K. Takazawa"]
+    type: paper
+    id: "https://doi.org/10.1016/j.jctb.2012.03.003"
+    location: "Proposition 3.1"
+    relationship: background
+  - title: "Finding a maximum restricted t-matching via Boolean edge-CSP"
+    authors: ["Y. Iwamasa", "Y. Kobayashi", "K. Takazawa"]
+    type: paper
+    id: "https://doi.org/10.4230/LIPIcs.ESA.2024.75"
+    location: "Theorem 9 and Remark 10"
+    relationship: background
+  - title: "A PTAS for square-free 2-matching"
+    authors: ["T. Noguchi", "T. Terao"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.02081v3"
+    location: "Lemma 6"
+    relationship: background
+  - title: "M-convex functions on jump systems: A general framework for minsquare graph factor problem"
+    authors: ["K. Murota"]
+    type: paper
+    id: "https://doi.org/10.1137/040618710"
+    location: "Lemma 2.1"
+    relationship: background
+  - title: "A hierarchy of relaxations between the continuous and convex hull representations for zero-one programming problems"
+    authors: ["H. D. Sherali", "W. P. Adams"]
+    type: paper
+    id: "https://doi.org/10.1137/0403036"
+    relationship: background
+  - title: "The power of Sherali–Adams relaxations for general-valued CSPs"
+    authors: ["J. Thapper", "S. Živný"]
+    type: paper
+    id: "https://doi.org/10.1137/16M1079245"
+    location: "Section 3.1"
+    relationship: background
+related_formalizations:
+  - id: "https://github.com/tmoemke/trianglefree-lean/tree/341f3b2552e00b1f947ebc34538823625f095c9d"
+    relationship: builds-on
+    note: >-
+      The proof imports the numbered graph model, the rational parity
+      certificate, bit-string operations and the conversion to a tidy
+      Turing machine. The graph optimizer here uses its own table search.
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+    relationship: builds-on
+    note: "The implementation uses the machine programming and encoding libraries."
+status:
+  scope: >-
+    The compared theorem covers optimality, factor recovery, infeasibility
+    and polynomial time and space. No graph oracle or external solver is
+    assumed. Correctness is required on valid graph inputs. On malformed
+    strings the machine has the same polynomial bit bound but its output
+    is unspecified. The supporting exchange, obstruction and augmentation
+    LP theorems are also checked in the Lean build. The counts below exclude
+    the one intentional proof hole in the isolated Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "FourRestrictedPublication.polynomial_time"
+      file: "FourRestrictedSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT and Codex"
+      tool_setup: "Lean 4, Lake, theorem dependency audits, regression tests and kernel replay."
+      prompting_notes: >-
+        Tobias Mömke directed the investigation, specified the target
+        and selected the source manuscript and earlier formalization.
+  spend_usd: "Not tracked"
+  notes: >-
+    AI assistance was substantial in the mathematical development, Lean
+    proof construction, implementation, testing and documentation.
+fidelity:
+  divergences: >-
+    The graph model numbers vertices and edges and orders each pair of
+    endpoints. The machine uses a table search for the deficit-two decision,
+    then edge deletions and Boolean variables for individual edges. The
+    proof of LP feasibility equivalence is separate. The machine does not
+    call an LP solver. The Lean proof also gives bit-level time and space
+    bounds. Neither weighted optimization nor the hardness results surveyed
+    in the paper are part of the claim. Novelty is not assessed here.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Automated checks cover the declarations and their axiom dependencies.
+    The statement, source alignment and metadata have been reviewed with
+    AI assistance. No independent human review or registry acceptance is
+    claimed.
+alignment:
+  namespaces: ["FourRestrictedPublication", "FourRestricted"]
+  statements:
+    - source: "Theorem 1 and its square-free and 4-restricted specializations"
+      lean: "FourRestrictedPublication.polynomial_time"
+      module: FourRestrictedSolution
+      status: proved
+      note: >-
+        One output contains the feasibility bit followed by a maximum
+        matching, which is itself a factor whenever a factor exists.
+        Repetitions in a supplied family are allowed for the bit bound.
+    - source: "Degree exchange"
+      lean: "FourRestricted.degree_exchange"
+      module: FourRestricted.DegreeExchange
+      status: proved
+    - source: "Blocks of a minimal obstruction"
+      lean: "FourRestricted.block_structure"
+      module: FourRestricted.BlockCoverStructure
+      status: proved
+    - source: "Decision at total degree deficit two"
+      lean: "FourRestricted.search_iff"
+      module: FourRestricted.Decision
+      status: proved
+    - source: "Augmentation LP at total degree deficit two"
+      lean: "FourRestricted.LP.augmentation_iff_field"
+      module: FourRestricted.AugmentationLP
+      status: proved
+    - source: "Maximum-cardinality matching"
+      lean: "FourRestricted.maximumMatching_correct"
+      module: FourRestricted.Solution
+      status: proved
+    - source: "Recovery of a prescribed factor or detection of infeasibility"
+      lean: "FourRestricted.factor_correct"
+      module: FourRestricted.Solution
+      status: proved
+acknowledgements: "Thanks to the Lean, Mathlib, CSLib and CSLib Frontier contributors."

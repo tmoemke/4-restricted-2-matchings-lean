@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the version of the Lean proof that you used."
+type: software
+repository-code: "https://github.com/tmoemke/4-restricted-2-matchings-lean"
+title: "4-restricted 2-matchings and 2-factors in Lean"
+authors:
+  - family-names: "Mömke"
+    given-names: "Tobias"
+    affiliation: "University of Augsburg"
+    orcid: "https://orcid.org/0000-0002-2509-6972"
+version: "1.0.0"
+license: Apache-2.0
+abstract: >-
+  This Lean 4 formalization verifies a deterministic polynomial-time
+  algorithm for finite simple undirected graphs. Given vertex capacities
+  in {0, 1, 2} and a prescribed family of triangles and squares, the
+  algorithm finds a maximum-cardinality simple b-matching that contains
+  no cycle in the family. It returns an admissible b-factor if one exists
+  and reports infeasibility otherwise. Setting every capacity to two and
+  forbidding all triangles and squares gives the 4-restricted 2-matching
+  and 2-factor problems.
+keywords:
+  - 4-restricted 2-matching
+  - 4-restricted 2-factor
+  - b-matching
+  - b-factor
+  - combinatorial optimization
+  - polynomial time
+  - Turing machines
+  - Lean 4
+  - formal verification
